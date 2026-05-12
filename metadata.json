@@ -1,0 +1,8 @@
+{
+  "name": "AI -CARICATURE",
+  "description": "Ứng dụng trí tuệ nhân tạo để tạo biếm họa từ ảnh chân dung hoặc tạo các bối cảnh chân thực từ văn bản sử dụng Gemini API.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": []
+}

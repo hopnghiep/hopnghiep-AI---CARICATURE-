@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Image Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              inter: ['Inter', 'sans-serif'],
+            },
+          },
+        },
+      }
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/react-easy-crop/react-easy-crop.css" />
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.21.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react-easy-crop": "https://aistudiocdn.com/react-easy-crop@^5.0.7"
+  }
+}
+</script>
+<style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        background-color: #0f1115;
+        color: #ffffff;
+      }
+      .label-inter {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.75rem; /* text-xs */
+        font-weight: 400; /* font-normal */
+        display: block;
+        margin-bottom: 0.25rem; /* mb-1 */
+        text-transform: lowercase;
+      }
+      .label-inter::first-letter {
+        text-transform: uppercase;
+      }
+      .architect-font {
+        font-family: Arial, Helvetica, sans-serif;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+      
+      /* Cấu hình 8 Grip (tay nắm) chuyên nghiệp cho khung cắt */
+      .free-crop-grips .react-easy-crop-crop-area {
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7);
+        border: none !important;
+        outline: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      
+      .free-crop-grips .react-easy-crop-crop-area::before,
+      .free-crop-grips .react-easy-crop-crop-area::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        pointer-events: none;
+        z-index: 10;
+      }
+      
+      /* 4 Grip tại các góc (Màu xanh đậm) */
+      .free-crop-grips .react-easy-crop-crop-area::before {
+        border: 5px solid #3b82f6;
+        clip-path: polygon(
+          0 0, 30px 0, 30px 5px, 5px 5px, 5px 30px, 0 30px, /* Top-Left */
+          calc(100% - 30px) 0, 100% 0, 100% 30px, calc(100% - 5px) 30px, calc(100% - 5px) 5px, calc(100% - 30px) 5px, /* Top-Right */
+          100% calc(100% - 30px), 100% 100%, calc(100% - 30px) 100%, calc(100% - 30px) calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) calc(100% - 30px), /* Bottom-Right */
+          30px 100%, 0 100%, 0 calc(100% - 30px), 5px calc(100% - 30px), 5px calc(100% - 5px), 30px calc(100% - 5px) /* Bottom-Left */
+        );
+      }
+      
+      /* 4 Grip tại trung điểm các cạnh (Màu trắng) */
+      .free-crop-grips .react-easy-crop-crop-area::after {
+        border: 5px solid #ffffff;
+        clip-path: polygon(
+          calc(50% - 15px) 0, calc(50% + 15px) 0, calc(50% + 15px) 5px, calc(50% - 15px) 5px, /* Top Middle */
+          100% calc(50% - 15px), 100% calc(50% + 15px), calc(100% - 5px) calc(50% + 15px), calc(100% - 5px) calc(50% - 15px), /* Right Middle */
+          calc(50% + 15px) 100%, calc(50% - 15px) 100%, calc(50% - 15px) calc(100% - 5px), calc(50% + 15px) calc(100% - 5px), /* Bottom Middle */
+          0 calc(50% + 15px), 0 calc(50% - 15px), 5px calc(50% - 15px), 5px calc(50% + 15px) /* Left Middle */
+        );
+      }
+
+      .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: #1a1d23; border-radius: 10px; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+      input[type='range'] {
+        accent-color: #3b82f6;
+      }
+
+      @keyframes scan {
+        0% { top: 0%; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+      .animate-scan {
+        animation: scan 2s linear infinite;
+      }
+</style>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-[#0f1115]">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
